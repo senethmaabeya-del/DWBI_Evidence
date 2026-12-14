@@ -1,0 +1,44 @@
+# Day 3 – Before and After Evidence
+
+## 1. Data Cleaning Summary
+
+| Check | Before Cleaning | After Cleaning |
+|---|---:|---:|
+| Total rows | 78 | 73 |
+| Repeated enrollments | 5 | 0 |
+| Semester spellings | Multiple spellings | 2 standard values |
+| Blank grades | 18 | 18 |
+| Allowed blank grades | 14 | 14 |
+| Missing grades | 4 | 4 |
+| Grades outside A to F | 2 | 1 |
+| Credits outside 15 or 20 | 2 | 2 |
+
+## 2. Data Integration Summary
+
+| Check | Before Integration | After Integration |
+|---|---:|---:|
+| Enrollment records | 73 | 73 |
+| Registry records | 22 | 21 |
+| Records after left join | 73 | 73 |
+| Unknown campus | - | 11 |
+
+## 3. Final Dataset
+
+- File name: `enrollments_conformed.csv`
+- Total rows: 73
+- Total columns: 24
+- Unknown campus records: 11
+
+## 4. Proof of Results
+
+```text
+raw file: 78
+deduplicated: 73
+join, registry not deduplicated: 77
+inner join: 62
+conformed file: (73, 24)
+```
+
+## 5. Conclusion
+
+The raw enrollment dataset was cleaned, standardized, deduplicated, and integrated with the student registry. A left join was used to preserve all 73 enrollment records. The final conformed dataset contains 73 rows and 24 columns and is ready for loading into the data warehouse.
